@@ -208,7 +208,7 @@ void MercatorMapWidget::updateGridData() {
     m_latitudeLines.clear();
     
     // 计算当前可见的世界坐标范围
-    QMatrix4x4 invView = getViewMatrix().inverted();
+    QMatrix4x4 invView = (getProjectionMatrix() * getViewMatrix()).inverted();
     QVector4D bottomLeftNDC(-1.0f, -1.0f, 0.0f, 1.0f);
     QVector4D topRightNDC(1.0f, 1.0f, 0.0f, 1.0f);
     QVector4D bottomLeftWorld = invView * bottomLeftNDC;
